@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wedding Invitation</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <canvas id="goldenRain"></canvas>
+
+    <div id="passwordScreen">
+  
+  <div class="password-box">
+    
+    <h1 class="royal-title">The Royal Wedding</h1>
+    
+    <p class="royal-subtitle">
+      Enter the Secret Invitation Code
+    </p>
+
+    <input type="password" id="passInput" placeholder="Enter Password">
+
+    <button onclick="checkPassword()">Enter Celebration</button>
+
+  </div>
+
+</div>
+
+<!-- CURTAINS -->
+<div class="curtain left" id="curtainLeft"></div>
+<div class="curtain right" id="curtainRight"></div>
+<!-- ================= HOME SECTION ================= -->
+<section class="home" id="homeSection" style="display:none;">
+  <div class="home-content">
+    <h2>With the Blessings of Our Families</h2>
+    <h1 id="cinematicText"></h1>
+
+    <p class="invite-text">
+      Together with our families, we invite you to celebrate our love and union.
+      We eagerly await your gracious presence to bless us on this special day.
+    </p>
+
+    <div class="countdown" id="countdown"></div>
+
+    <div class="scroll-down">Scroll Down ↓</div>
+  </div>
+  <div class="royal-monogram">
+  N <span>&</span> S
+</div>
+</section>
+
+
+<!-- ================= LOVE STORY ================= -->
+<section class="section love-story">
+  <h2>Our Love Story</h2>
+  <p>
+    It all started with a simple hello, and turned into a forever promise.
+    Through laughter, memories, and dreams, our journey brought us here.
+  </p>
+</section>
+
+<section class="section timeline">
+  <h2>Wedding Celebrations</h2>
+
+  <div class="event">
+    <h3>💛 Haldi Ceremony</h3>
+    <p>12 December 2034 – 10:00 AM</p>
+  </div>
+
+  <div class="event">
+    <h3>🌸 Mehendi Ceremony</h3>
+    <p>13 December 2034 – 4:00 PM</p>
+  </div>
+
+  <div class="event">
+    <h3>🎶 Sangeet Night</h3>
+    <p>13 December 2034 – 7:30 PM</p>
+  </div>
+
+  <div class="event">
+    <h3>💍 Wedding Ceremony</h3>
+    <p>14 December 2034 – 6:30 PM</p>
+  </div>
+
+  <div class="event">
+    <h3>🎉 Reception</h3>
+    <p>17 December 2034 – 8:00 PM</p>
+  </div>
+</section>
+
+<!-- ================= GALLERY ================= -->
+<section class="section gallery">
+  <h2>Memories</h2>
+  <div class="gallery-grid">
+    <img src="img3.jpeg">
+    <img src="img2.jpeg">
+    <img src="img4.jpeg">
+  </div>
+</section>
+
+
+<!-- ================= VENUE ================= -->
+ <section class="section venue">
+    <h2>Wedding Venue</h2>
+    <p class="venue-name">Mayfair Lagoon </p>
+    <br>
+    <p class="venue-location">Jaydev Vihar, Bhubaneswar, Odisha</p>
+</section>
+
+  <iframe 
+    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d18418.567302587562!2d85.79741314776173!3d20.292603999679248!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a1909c66e104471%3A0x1b99a6f59a58679c!2sMAYFAIR%20Lagoon%2C%20Bhubaneswar!5e1!3m2!1sen!2sin!4v1772524268085!5m2!1sen!2sin" 
+    width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy">
+  </iframe>
+</section>
+
+<section class="section rsvp">
+  <h2>RSVP</h2>
+
+  <form id="rsvpForm">
+    <input type="text" placeholder="Your Name" required>
+    <input type="tel" placeholder="Phone Number" required>
+    <input type="number" placeholder="Number of Guests" required>
+    <button type="submit">Confirm Attendance</button>
+  </form>
+
+  <p id="rsvpMessage"></p>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<section class="section footer">
+  <h2>We Await Your Presence</h2>
+  <p>
+    Your blessings and love will make our day complete.
+    We look forward to celebrating together.
+  </p>
+</section>
+
+<button class="music-btn" onclick="toggleMusic()">🎵 Music</button>
+
+<audio id="bgMusic" loop>
+<source src="Pachebell_-_Canon_in_D_piano_(mp3.pm).mp3" type="audio/mp3">
+</audio>
+<canvas id="fireworksCanvas"></canvas>
+
+<script src="script.js"></script>
+
+
+    <!-- Your Home Section -->
+    <section id="home">
+        ...
+    </section>
+
+    <!-- Golden Rain Canvas -->
+    <canvas id="goldenRain"></canvas>
+
+    <!-- PASTE SCRIPT HERE 👇 -->
+    <script>
+    const canvas = document.getElementById("goldenRain");
+    const ctx = canvas.getContext("2d");
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    let particles = [];
+
+    for(let i=0; i<150; i++){
+    particles.push({
+    x: Math.random()*canvas.width,
+    y: Math.random()*canvas.height,
+    radius: Math.random()*3+1,
+    speed: Math.random()*2+1
+    });
+    }
+
+    function animate(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle = "gold";
+
+    particles.forEach(p=>{
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.radius,0,Math.PI*2);
+    ctx.fill();
+
+    p.y += p.speed;
+
+    if(p.y > canvas.height){
+    p.y = 0;
+    p.x = Math.random()*canvas.width;
+    }
+    });
+
+    requestAnimationFrame(animate);
+    }
+
+    animate();
+
+    
+document.getElementById("rsvpForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    alert("✨ Royal Confirmation Received ✨\nWe are honored by your presence 👑");
+
+    this.reset();
+});
+</script>
+    
+</body>
+</html>
